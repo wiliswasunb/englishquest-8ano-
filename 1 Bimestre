@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+
+             <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -34,7 +35,6 @@
             overflow-x: hidden;
         }
         
-        /* Animated Background */
         .bg-animation {
             position: fixed;
             top: 0;
@@ -54,7 +54,6 @@
             50% { opacity: 1; }
         }
         
-        /* Floating Shapes */
         .shape {
             position: fixed;
             border-radius: 50%;
@@ -96,7 +95,6 @@
             66% { transform: translate(-20px, 20px) scale(0.9); }
         }
         
-        /* Header */
         header {
             padding: 20px 40px;
             display: flex;
@@ -154,14 +152,12 @@
             font-size: 1.2rem;
         }
         
-        /* Main Container */
         .container {
             max-width: 1400px;
             margin: 0 auto;
             padding: 40px;
         }
         
-        /* Hero Section */
         .hero {
             text-align: center;
             padding: 60px 20px;
@@ -197,7 +193,6 @@
             }
         }
         
-        /* Progress Overview */
         .progress-overview {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -265,7 +260,6 @@
             100% { transform: translateX(100%); }
         }
         
-        /* Modules Grid */
         .modules-section {
             margin-bottom: 50px;
         }
@@ -380,7 +374,6 @@
         .difficulty.medium { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
         .difficulty.hard { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
         
-        /* Interactive Lesson Area */
         .lesson-area {
             background: rgba(255,255,255,0.03);
             border-radius: 30px;
@@ -428,7 +421,6 @@
             background: rgba(239, 68, 68, 0.4);
         }
         
-        /* Exercise Types */
         .exercise-container {
             display: grid;
             gap: 25px;
@@ -447,7 +439,6 @@
             color: var(--accent);
         }
         
-        /* Multiple Choice */
         .options-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -482,7 +473,6 @@
             border-color: var(--danger);
         }
         
-        /* Drag and Drop */
         .drag-container {
             display: flex;
             gap: 30px;
@@ -534,7 +524,6 @@
             border-style: solid;
         }
         
-        /* Fill in Blanks */
         .fill-sentence {
             font-size: 1.3rem;
             line-height: 2.5;
@@ -569,7 +558,6 @@
             background: rgba(239, 68, 68, 0.2);
         }
         
-        /* Action Buttons */
         .action-btns {
             display: flex;
             gap: 15px;
@@ -610,7 +598,6 @@
             background: rgba(255,255,255,0.2);
         }
         
-        /* Feedback Message */
         .feedback {
             position: fixed;
             top: 100px;
@@ -638,7 +625,6 @@
             border: 1px solid var(--danger);
         }
         
-        /* Achievement Popup */
         .achievement-popup {
             position: fixed;
             top: 50%;
@@ -693,7 +679,6 @@
             visibility: visible;
         }
         
-        /* Responsive */
         @media (max-width: 768px) {
             .hero h1 { font-size: 2rem; }
             .modules-grid { grid-template-columns: 1fr; }
@@ -701,9 +686,666 @@
             header { padding: 15px 20px; flex-wrap: wrap; gap: 10px; }
         }
         
-        /* Loading Animation */
         .loader {
             display: inline-block;
             width: 20px;
             height: 20px;
-            border: 3px solid rgba(25
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .grammar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        <body>
+    <div class="bg-animation"></div>
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    
+    <header>
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+            EnglishQuest 8º Ano
+        </div>
+        <div class="user-stats">
+            <div class="stat-item">
+                <span class="icon">⭐</span>
+                <span id="xp-display">0 XP</span>
+            </div>
+            <div class="stat-item">
+                <span class="icon">🔥</span>
+                <span id="streak-display">3 dias</span>
+            </div>
+            <div class="stat-item">
+                <span class="icon">🏆</span>
+                <span id="level-display">Nível 1</span>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="hero">
+            <h1>1º Bimestre: Aventura no Inglês! 🚀</h1>
+            <p>Domine adjetivos comparativos, pronomes e compreensão textual de forma divertida e interativa</p>
+        </section>
+        
+        <div class="progress-overview">
+            <div class="progress-card">
+                <h3>Progresso Geral</h3>
+                <div class="progress-value" id="overall-progress">0%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="overall-bar" style="width: 0%; background: var(--gradient-1);"></div>
+                </div>
+            </div>
+            <div class="progress-card">
+                <h3>Adjetivos Comparativos</h3>
+                <div class="progress-value" id="adj-progress">0%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="adj-bar" style="width: 0%; background: var(--gradient-2);"></div>
+                </div>
+            </div>
+            <div class="progress-card">
+                <h3>Pronomes</h3>
+                <div class="progress-value" id="pron-progress">0%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="pron-bar" style="width: 0%; background: var(--gradient-3);"></div>
+                </div>
+            </div>
+            <div class="progress-card">
+                <h3>Leitura</h3>
+                <div class="progress-value" id="read-progress">0%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="read-bar" style="width: 0%; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                </div>
+            </div>
+        </div>
+        
+        <section class="modules-section">
+            <h2 class="section-title">Módulos do 1º Bimestre</h2>
+            <div class="modules-grid">
+                <div class="module-card" onclick="openLesson('pronouns')">
+                    <div class="module-icon">👤</div>
+                    <div class="module-content">
+                        <h3>Subject Pronouns</h3>
+                        <p>Aprenda I, you, he, she, it, we, they com exercícios interativos e jogos de associação.</p>
+                        <div class="module-meta">
+                            <span class="difficulty easy">Fácil</span>
+                            <span>📖 3 lições</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="module-card" onclick="openLesson('comparatives')">
+                    <div class="module-icon">⚖️</div>
+                    <div class="module-content">
+                        <h3>Comparative Adjectives</h3>
+                        <p>Domine o grau comparativo dos adjetivos: -er, more, irregulars. Compare pessoas, lugares e objetos!</p>
+                        <div class="module-meta">
+                            <span class="difficulty medium">Médio</span>
+                            <span>📖 5 lições</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="module-card" onclick="openLesson('reading')">
+                    <div class="module-icon">📖</div>
+                    <div class="module-content">
+                        <h3>Reading Comprehension</h3>
+                        <p>Desenvolva estratégias de leitura: identificação de informações específicas e coesão textual.</p>
+                        <div class="module-meta">
+                            <span class="difficulty medium">Médio</span>
+                            <span>📖 4 textos</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="module-card" onclick="openLesson('review')">
+                    <div class="module-icon">🎯</div>
+                    <div class="module-content">
+                        <h3>Simple Present Review</h3>
+                        <p>Revisão completa do presente simples: formação de frases afirmativas, negativas e interrogativas.</p>
+                        <div class="module-meta">
+                            <span class="difficulty easy">Fácil</span>
+                            <span>📖 4 lições</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div id="lesson-pronouns" class="lesson-area">
+            <div class="lesson-header">
+                <h2 class="lesson-title">👤 Subject Pronouns - Pronomes Pessoais</h2>
+                <button class="close-lesson" onclick="closeLesson()">✕ Fechar</button>
+            </div>
+            
+            <div class="exercise-container">
+                <div class="exercise-card">
+                    <h4>📚 Material de Estudo</h4>
+                    <table class="grammar-table">
+                        <tr>
+                            <th>Pronome</th>
+                            <th>Uso</th>
+                            <th>Exemplo</th>
+                        </tr>
+                        <tr>
+                            <td><strong>I</strong></td>
+                            <td>Eu (1ª pessoa singular)</td>
+                            <td><em>I am a student.</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>You</strong></td>
+                            <td>Você (2ª pessoa)</td>
+                            <td><em>You are nice.</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>He</strong></td>
+                            <td>Ele (masculino)</td>
+                            <td><em>He plays soccer.</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>She</strong></td>
+                            <td>Ela (feminino)</td>
+                            <td><em>She sings well.</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>It</strong></td>
+                            <td>Ele/Ela (objetos/animais)</td>
+                            <td><em>It is raining.</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>We</strong></td>
+                            <td>Nós (1ª pessoa plural)</td>
+                            <td><em>We study English.</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>They</strong></td>
+                            <td>Eles/Elas (plural)</td>
+                            <td><em>They are friends.</em></td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="exercise-card">
+                    <h4>🎮 Exercício 1: Complete com o pronome correto</h4>
+                    <div class="fill-sentence">
+                        1. <input type="text" class="blank-input" id="p1" placeholder="???"> am a Brazilian student. (Eu)
+                    </div>
+                    <div class="fill-sentence">
+                        2. <input type="text" class="blank-input" id="p2" placeholder="???"> is my brother. He is tall. (Ele)
+                    </div>
+                    <div class="fill-sentence">
+                        3. Mary and I are friends. <input type="text" class="blank-input" id="p3" placeholder="???"> go to school together. (Nós)
+                    </div>
+                    <div class="action-btns">
+                        <button class="btn btn-primary" onclick="checkPronouns()">Verificar Respostas</button>
+                        <button class="btn btn-secondary" onclick="resetPronouns()">Limpar</button>
+                    </div>
+                </div>
+                
+                <div class="exercise-card">
+                    <h4>🎯 Exercício 2: Múltipla Escolha</h4>
+                    <p style="margin-bottom: 15px;">Escolha o pronome correto para substituir as palavras sublinhadas:</p>
+                    <p style="margin-bottom: 15px; color: #94a3b8;"><u>Mary and John</u> are in the classroom.</p>
+                    <div class="options-grid">
+                        <button class="option-btn" onclick="checkMC(this, false)">He</button>
+                        <button class="option-btn" onclick="checkMC(this, false)">She</button>
+                        <button class="option-btn" onclick="checkMC(this, true)">They</button>
+                        <button class="option-btn" onclick="checkMC(this, false)">It</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="lesson-comparatives" class="lesson-area">
+            <div class="lesson-header">
+                <h2 class="lesson-title">⚖️ Comparative Adjectives - Adjetivos Comparativos</h2>
+                <button class="close-lesson" onclick="closeLesson()">✕ Fechar</button>
+            </div>
+            
+            <div class="exercise-container">
+                <div class="exercise-card">
+                    <h4>📚 Regras de Formação</h4>
+                    <div class="comparison-cards">
+                        <div class="comparison-card">
+                            <div class="adjective">Adj. Curtos</div>
+                            <p>+ <strong>-er</strong></p>
+                            <p class="example">tall → taller<br>fast → faster</p>
+                        </div>
+                        <div class="comparison-card">
+                            <div class="adjective">Adj. Longos</div>
+                            <p>+ <strong>more</strong></p>
+                            <p class="example">beautiful → more beautiful<br>expensive → more expensive</p>
+                        </div>
+                        <div class="comparison-card">
+                            <div class="adjective">Irregulares</div>
+                            <p>Formas especiais</p>
+                            <p class="example">good → better<br>bad → worse<br>far → farther</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="exercise-card">
+                    <h4>🎮 Exercício: Complete as comparações</h4>
+                    <div class="fill-sentence">
+                        1. A cheetah is <input type="text" class="blank-input" id="c1" placeholder="???"> (fast) than a dog.
+                    </div>
+                    <div class="fill-sentence">
+                        2. My house is <input type="text" class="blank-input" id="c2" placeholder="???"> (big) than yours.
+                    </div>
+                    <div class="fill-sentence">
+                        3. This book is <input type="text" class="blank-input" id="c3" placeholder="???"> (interesting) than that one.
+                    </div>
+                    <div class="fill-sentence">
+                        4. Today is <input type="text" class="blank-input" id="c4" placeholder="???"> (good) than yesterday.
+                    </div>
+                    <div class="action-btns">
+                        <button class="btn btn-primary" onclick="checkComparatives()">Verificar</button>
+                        <button class="btn btn-secondary" onclick="resetComparatives()">Limpar</button>
+                    </div>
+                </div>
+                
+                <div class="exercise-card">
+                    <h4>🎯 Desafio: Arraste e Solte</h4>
+                    <p style="margin-bottom: 20px;">Arraste os adjetivos para formar as comparações corretas:</p>
+                    <div class="drag-container">
+                        <div class="drag-items">
+                            <div class="drag-item" draggable="true" id="drag1" ondragstart="drag(event)">older than</div>
+                            <div class="drag-item" draggable="true" id="drag2" ondragstart="drag(event)">more difficult than</div>
+                            <div class="drag-item" draggable="true" id="drag3" ondragstart="drag(event)">better than</div>
+                        </div>
+                        <div class="drop-zones">
+                            <div class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)" data-answer="older than">
+                                My grandfather is _____ my father.
+                            </div>
+                            <div class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)" data-answer="more difficult than">
+                                Math is _____ English.
+                            </div>
+                            <div class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)" data-answer="better than">
+                                This pizza is _____ that one.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="lesson-reading" class="lesson-area">
+            <div class="lesson-header">
+                <h2 class="lesson-title">📖 Reading Comprehension - Compreensão de Texto</h2>
+                <button class="close-lesson" onclick="closeLesson()">✕ Fechar</button>
+            </div>
+            
+            <div class="exercise-container">
+                <div class="exercise-card">
+                    <h4>📄 Texto: My Best Friend Comparison</h4>
+                    <div style="background: rgba(255,255,255,0.05); padding: 25px; border-radius: 15px; line-height: 1.8; font-size: 1.1rem;">
+                        <p style="margin-bottom: 15px;">My name is Carlos and I have a best friend named Pedro. We are both 13 years old, but Pedro is <strong>taller than</strong> me. He is 1.65m and I am 1.60m.</p>
+                        
+                        <p style="margin-bottom: 15px;">Pedro is <strong>more athletic than</strong> me because he plays basketball every day. I prefer reading books, so I am <strong>more studious than</strong> him. Our teachers say I am <strong>better at</strong> math, but Pedro is <strong>better at</strong> sports.</p>
+                        
+                        <p>We have different hobbies, but we are <strong>closer than</strong> brothers. Pedro is <strong>funnier than</strong> anyone I know, and he always makes me laugh!</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-card">
+                    <h4>🎯 Questões de Interpretação</h4>
+                    <div style="margin-bottom: 20px;">
+                        <p style="margin-bottom: 15px; color: #cbd5e1;"><strong>1. Quem é mais alto?</strong></p>
+                        <div class="options-grid">
+                            <button class="option-btn" onclick="checkReading(this, false)">Carlos</button>
+                            <button class="option-btn" onclick="checkReading(this, true)">Pedro</button>
+                            <button class="option-btn" onclick="checkReading(this, false)">Os dois têm a mesma altura</button>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <p style="margin-bottom: 15px; color: #cbd5e1;"><strong>2. Por que Pedro é mais atlético?</strong></p>
+                        <div class="options-grid">
+                            <button class="option-btn" onclick="checkReading(this, true)">Porque joga basquete todos os dias</button>
+                            <button class="option-btn" onclick="checkReading(this, false)">Porque come muito</button>
+                            <button class="option-btn" onclick="checkReading(this, false)">Porque é mais velho</button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <p style="margin-bottom: 15px; color: #cbd5e1;"><strong>3. O que Carlos prefere fazer?</strong></p>
+                        <div class="options-grid">
+                            <button class="option-btn" onclick="checkReading(this, false)">Jogar basquete</button>
+                            <button class="option-btn" onclick="checkReading(this, true)">Ler livros</button>
+                            <button class="option-btn" onclick="checkReading(this, false)">Assistir TV</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="lesson-review" class="lesson-area">
+            <div class="lesson-header">
+                <h2 class="lesson-title">🎯 Simple Present Review - Revisão do Presente Simples</h2>
+                <button class="close-lesson" onclick="closeLesson()">✕ Fechar</button>
+            </div>
+            
+            <div class="exercise-container">
+                <div class="exercise-card">
+                    <h4>📚 Estrutura das Frases</h4>
+                    <table class="grammar-table">
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Estrutura</th>
+                            <th>Exemplo</th>
+                        </tr>
+                        <tr>
+                            <td>Afirmativa</td>
+                            <td>Sujeito + verbo (+s/es)</td>
+                            <td>She <strong>works</strong> every day.</td>
+                        </tr>
+                        <tr>
+                            <td>Negativa</td>
+                            <td>Sujeito + don't/doesn't + verbo</td>
+                            <td>They <strong>don't like</strong> coffee.</td>
+                        </tr>
+                        <tr>
+                            <td>Interrogativa</td>
+                            <td>Do/Does + sujeito + verbo?</td>
+                            <td><strong>Does</strong> he <strong>play</strong> soccer?</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="exercise-card">
+                    <h4>🎮 Transforme as frases:</h4>
+                    <div class="fill-sentence">
+                        1. Afirmativa: She (study) English. → <input type="text" class="blank-input" id="r1" placeholder="???">
+                    </div>
+                    <div class="fill-sentence">
+                        2. Negativa: They (watch) TV. → <input type="text" class="blank-input" id="r2" placeholder="???">
+                    </div>
+                    <div class="fill-sentence">
+                        3. Pergunta: He (play) guitar? → <input type="text" class="blank-input" id="r3" placeholder="???">
+                    </div>
+                    <div class="action-btns">
+                        <button class="btn btn-primary" onclick="checkReview()">Verificar</button>
+                        <button class="btn btn-secondary" onclick="resetReview()">Limpar</button>
+                    </div>
+                </div>
+            </di
+    <script>
+        // Game State
+        let xp = 0;
+        let level = 1;
+        let progress = {
+            pronouns: 0,
+            comparatives: 0,
+            reading: 0,
+            review: 0
+        };
+        
+        // Update UI
+        function updateStats() {
+            document.getElementById('xp-display').textContent = xp + ' XP';
+            document.getElementById('level-display').textContent = 'Nível ' + level;
+            
+            // Calculate overall progress
+            const totalProgress = (progress.pronouns + progress.comparatives + progress.reading + progress.review) / 4;
+            document.getElementById('overall-progress').textContent = Math.round(totalProgress) + '%';
+            document.getElementById('overall-bar').style.width = totalProgress + '%';
+            
+            document.getElementById('adj-progress').textContent = progress.comparatives + '%';
+            document.getElementById('adj-bar').style.width = progress.comparatives + '%';
+            
+            document.getElementById('pron-progress').textContent = progress.pronouns + '%';
+            document.getElementById('pron-bar').style.width = progress.pronouns + '%';
+            
+            document.getElementById('read-progress').textContent = progress.reading + '%';
+            document.getElementById('read-bar').style.width = progress.reading + '%';
+        }
+        
+        // Lesson Management
+        function openLesson(type) {
+            // Close all lessons
+            document.querySelectorAll('.lesson-area').forEach(el => el.classList.remove('active'));
+            // Open selected
+            document.getElementById('lesson-' + type).classList.add('active');
+            // Scroll to lesson
+            document.getElementById('lesson-' + type).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function closeLesson() {
+            document.querySelectorAll('.lesson-area').forEach(el => el.classList.remove('active'));
+        }
+        
+        // Feedback System
+        function showFeedback(message, type) {
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = message;
+            feedback.className = 'feedback ' + type + ' show';
+            setTimeout(() => {
+                feedback.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Achievement System
+        function showAchievement(text) {
+            document.getElementById('achievement-text').textContent = text;
+            document.getElementById('achievement').classList.add('show');
+            document.getElementById('overlay').classList.add('show');
+            
+            // Add XP bonus
+            xp += 50;
+            if (xp % 200 === 0) level++;
+            updateStats();
+        }
+        
+        function closeAchievement() {
+            document.getElementById('achievement').classList.remove('show');
+            document.getElementById('overlay').classList.remove('show');
+        }
+        
+        // Exercise: Pronouns
+        function checkPronouns() {
+            const answers = { p1: 'I', p2: 'He', p3: 'We' };
+            let correct = 0;
+            
+            for (let id in answers) {
+                const input = document.getElementById(id);
+                if (input.value.trim().toLowerCase() === answers[id].toLowerCase()) {
+                    input.classList.add('correct');
+                    input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong');
+                    input.classList.remove('correct');
+                }
+            }
+            
+            if (correct === 3) {
+                xp += 30;
+                progress.pronouns = Math.min(100, progress.pronouns + 33);
+                updateStats();
+                showFeedback('Perfeito! +30 XP', 'success');
+                if (progress.pronouns >= 99) showAchievement('Mestre dos Pronomes!');
+            } else {
+                showFeedback('Tente novamente! Reveja a tabela.', 'error');
+            }
+        }
+        
+        function resetPronouns() {
+            ['p1', 'p2', 'p3'].forEach(id => {
+                const el = document.getElementById(id);
+                el.value = '';
+                el.classList.remove('correct', 'wrong');
+            });
+        }
+        
+        function checkMC(btn, isCorrect) {
+            // Reset all buttons in this group
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.option-btn').forEach(b => {
+                b.classList.remove('correct', 'wrong');
+            });
+            
+            if (isCorrect) {
+                btn.classList.add('correct');
+                xp += 20;
+                progress.pronouns = Math.min(100, progress.pronouns + 34);
+                updateStats();
+                showFeedback('Correto! +20 XP', 'success');
+                if (progress.pronouns >= 100) showAchievement('Especialista em Pronomes!');
+            } else {
+                btn.classList.add('wrong');
+                showFeedback('Incorreto. Tente novamente!', 'error');
+            }
+        }
+        
+        // Exercise: Comparatives
+        function checkComparatives() {
+            const answers = { c1: 'faster', c2: 'bigger', c3: 'more interesting', c4: 'better' };
+            let correct = 0;
+            
+            for (let id in answers) {
+                const input = document.getElementById(id);
+                if (input.value.trim().toLowerCase() === answers[id].toLowerCase()) {
+                    input.classList.add('correct');
+                    input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong');
+                    input.classList.remove('correct');
+                }
+            }
+            
+            if (correct === 4) {
+                xp += 40;
+                progress.comparatives = Math.min(100, progress.comparatives + 25);
+                updateStats();
+                showFeedback('Excelente! +40 XP', 'success');
+                if (progress.comparatives >= 100) showAchievement('Mestre dos Comparativos!');
+            } else {
+                showFeedback('Algumas respostas estão incorretas.', 'error');
+            }
+        }
+        
+        function resetComparatives() {
+            ['c1', 'c2', 'c3', 'c4'].forEach(id => {
+                const el = document.getElementById(id);
+                el.value = '';
+                el.classList.remove('correct', 'wrong');
+            });
+        }
+        
+        // Drag and Drop
+        function allowDrop(ev) {
+            ev.preventDefault();
+            ev.target.classList.add('drag-over');
+        }
+        
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.textContent);
+            ev.target.classList.add('dragging');
+        }
+        
+        function drop(ev) {
+            ev.preventDefault();
+            ev.target.classList.remove('drag-over');
+            const data = ev.dataTransfer.getData("text");
+            const correctAnswer = ev.target.getAttribute('data-answer');
+            
+            if (data === correctAnswer) {
+                ev.target.textContent = data;
+                ev.target.classList.add('filled');
+                xp += 25;
+                progress.comparatives = Math.min(100, progress.comparatives + 25);
+                updateStats();
+                showFeedback('Perfeito! +25 XP', 'success');
+            } else {
+                showFeedback('Tente outra combinação!', 'error');
+            }
+        }
+        
+        // Remove drag-over class when leaving
+        document.addEventListener('dragleave', function(e) {
+            if (e.target.classList.contains('drop-zone')) {
+                e.target.classList.remove('drag-over');
+            }
+        });
+        
+        // Exercise: Reading
+        function checkReading(btn, isCorrect) {
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.option-btn').forEach(b => {
+                b.classList.remove('correct', 'wrong');
+            });
+            
+            if (isCorrect) {
+                btn.classList.add('correct');
+                xp += 15;
+                progress.reading = Math.min(100, progress.reading + 33);
+                updateStats();
+                showFeedback('Boa leitura! +15 XP', 'success');
+                if (progress.reading >= 100) showAchievement('Leitor Expert!');
+            } else {
+                btn.classList.add('wrong');
+                showFeedback('Relia o texto com atenção!', 'error');
+            }
+        }
+        
+        // Exercise: Review
+        function checkReview() {
+            const answers = { 
+                r1: 'she studies', 
+                r2: 'they don\'t watch', 
+                r3: 'does he play' 
+            };
+            let correct = 0;
+            
+            for (let id in answers) {
+                const input = document.getElementById(id);
+                if (input.value.trim().toLowerCase().replace(/[?.]/g, '') === answers[id].toLowerCase()) {
+                    input.classList.add('correct');
+                    input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong');
+                    input.classList.remove('correct');
+                }
+            }
+            
+            if (correct === 3) {
+                xp += 35;
+                progress.review = Math.min(100, progress.review + 50);
+                updateStats();
+                showFeedback('Revisão completa! +35 XP', 'success');
+                if (progress.review >= 100) showAchievement('Revisor Master!');
+            } else {
+                showFeedback('Verifique as regras do presente simples.', 'error');
+            }
+        }
+        
+        function resetReview() {
+            ['r1', 'r2', 'r3'].forEach(id => {
+                const el = document.getElementById(id);
+                el.value = '';
+                el.classList.remove('correct', 'wrong');
+            });
+        }
+        
+        // Initialize
+        updateStats();
+    </script>
+</body>
+</html>
+
+        
